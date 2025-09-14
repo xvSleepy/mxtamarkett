@@ -1,0 +1,82 @@
+
+<!doctype html><html lang="en"><head><title>Rocket League — Services — Meta Market</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0c0616">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0614; --card:#130a22; --accent:#a855f7; --accent-2:#7c3aed; --muted:#9aa6bf; --glow:0 12px 36px rgba(124,58,237,.45) }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui;background:
+      radial-gradient(700px 350px at 12% 8%, rgba(168,85,247,.10), transparent 12%),
+      radial-gradient(600px 320px at 88% 92%, rgba(124,58,237,.08), transparent 12%),
+      #0b0614; color:#e8ecf7; min-height:100dvh; display:flex; flex-direction:column;}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-family:Orbitron,sans-serif;
+      font-weight:800;font-size:30px;letter-spacing:.8px;box-shadow:var(--glow)}
+    .title{margin:0;font-family:Orbitron,sans-serif;letter-spacing:.6px}
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+    nav a{padding:10px 12px;border-radius:12px;opacity:.95}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    .hero{margin-top:10px;padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,.06);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015))}
+    h1,h2{margin:0 0 8px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}}
+    .card{position:relative;overflow:hidden;border-radius:20px;height:240px;background:#0f0b1a;
+      border:1px solid rgba(255,255,255,.06);box-shadow:0 8px 26px rgba(0,0,0,.5);transform:translateZ(0);
+      transition:transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s}
+    .card:hover{transform:translateY(-8px) scale(1.02); box-shadow:0 22px 56px rgba(0,0,0,.7)}
+    .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      filter:contrast(1.08) saturate(1.08) brightness(.9);transform:scale(1.04);transition:transform .5s}
+    .card:hover img{transform:scale(1.08)}
+    .label{position:absolute;left:14px;bottom:14px;padding:12px 14px;border-radius:14px;
+      background:rgba(8,6,16,.6);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);
+      font-weight:900;letter-spacing:.3px}
+    .label .sub{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:4px}
+    footer{margin-top:auto;border-top:1px solid rgba(255,255,255,.06)}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;color:var(--muted);font-size:14px}
+    .discord-float{position:fixed;bottom:22px;right:22px;width:62px;height:62px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--glow);z-index:999;transition:transform .2s}
+    .discord-float:hover{transform:scale(1.06)}
+    .discord-float img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+    .page{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.06);padding:22px;border-radius:20px;margin-top:18px}
+    table{width:100%;border-collapse:collapse;margin-top:14px}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+    th{color:#d9c1ff}
+    .cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font-weight:800; transition: box-shadow .35s ease; }
+    .cta:hover{ box-shadow: 0 14px 50px rgba(124,58,237,.35), 0 0 40px rgba(46,196,255,.25); }
+    .muted{color:var(--muted)}
+    .tabs{margin-top:18px;background:var(--card);border-radius:20px;border:1px solid rgba(255,255,255,.06);overflow:hidden}
+    .tablist{display:flex;flex-wrap:wrap;background:#0f0a1d}
+    .tablist button{flex:1;min-width:150px;padding:12px 14px;background:transparent;border:none;color:#ddd;font-weight:800;cursor:pointer}
+    .tablist button[aria-selected="true"]{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+    .panel{display:none;padding:18px}
+    .panel.active{display:block}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .input{background:#0f0a1d;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;color:#fff}
+    .badge{display:inline-block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:12px;margin-right:8px}
+    .cart-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+  </style>
+</head>
+<body><div class="wrap"><header><div class="brand"><a class="logo" href="index.html">MM</a><div><h1 class="title">META MARKET</h1><div class="muted">Rocket League — Services</div></div></div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="cart.html">Cart <span id="navCartCount" class="cart-badge">0</span></a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="login.html">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="page"><h2>Rocket League — Services</h2><p class="muted">Details coming soon. Join our Discord for updates.</p></div>
+<footer><div class="foot">© <span id="yr"></span> Meta Market • Rocket League — Services</div></footer></div>
+<script src="app.js"></script><script>document.getElementById('yr').textContent=new Date().getFullYear(); MM.updateNavCartCount();</script></body></html>
